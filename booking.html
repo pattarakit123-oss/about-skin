@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment | About Skin Clinic</title>
+    <!-- Fonts: Outfit for English, Noto Sans Thai for Thai -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-navy" style="display: flex; flex-direction: column; min-height: 100vh;">
+    <!-- Navigation -->
+    <nav class="navbar scanned" id="navbar" style="background: rgba(255, 255, 255, 0.95); border-bottom: 1px solid rgba(212,175,55,0.2);">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon text-primary">✧</span>
+                <span class="logo-text">about skin</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">← กลับสู่หน้าหลัก (Back to Home)</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Booking Form Section -->
+    <section class="section" style="flex: 1; display: flex; align-items: center; justify-content: center; padding-top: 100px; padding-bottom: 60px;">
+        <div class="section-container" style="max-width: 600px;">
+            
+            <!-- Success Message (Hidden by default) -->
+            <div id="booking-success" class="text-center hidden" style="background: rgba(212, 175, 55, 0.05); border: 1px solid rgba(212, 175, 55, 0.3); padding: 3rem 2rem; border-radius: var(--radius-lg);">
+                <div style="width: 80px; height: 80px; border-radius: 50%; background: var(--clr-primary); color: var(--clr-bg); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto;">
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                </div>
+                <h2 style="color: var(--clr-primary); margin-bottom: 1rem;">ได้รับข้อมูลการจองแล้ว</h2>
+                <p style="color: var(--clr-text); font-size: 1.1rem; line-height: 1.6; margin-bottom: 2rem;">
+                    ขอบคุณที่ให้ความสนใจเข้ารับบริการกับ About Skin Clinic<br>
+                    แอดมินจะทำการตรวจสอบคิวแพทย์ และติดต่อกลับเพื่อยืนยันนัดหมาย<br>ภายใน 24 ชั่วโมงครับ
+                </p>
+                <div id="success-benefit-box" class="hidden" style="margin-bottom: 2rem; padding: 1rem; border: 1px dashed var(--clr-primary); border-radius: var(--radius-sm); background: white;">
+                    <strong style="color: var(--clr-primary); display: block; margin-bottom: 0.5rem;">✨ สรุปสิ่งที่คุลจะได้รับ:</strong>
+                    <p id="success-benefit-text" style="font-size: 0.9rem; color: var(--clr-text-light); line-height: 1.5;"></p>
+                </div>
+                <a href="index.html" class="btn btn-primary" style="display: inline-block;">กลับสู่หน้าแรก</a>
+            </div>
+
+            <!-- Booking Form -->
+            <div id="booking-form-area" style="background: var(--clr-white); border: 1px solid rgba(212, 175, 55, 0.2); padding: 2.5rem; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg);">
+                <div class="text-center" style="margin-bottom: 2rem;">
+                    <h1 style="font-size: 2rem; color: var(--clr-primary); margin-bottom: 0.5rem; font-family: var(--font-serif);">Book an Appointment</h1>
+                    <p style="color: var(--clr-text-light);">กรอกข้อมูลเพื่อทำการนัดหมายปรึกษาแพทย์ล่วงหน้า</p>
+                </div>
+
+                <form id="appointment-form">
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--clr-charcoal); font-weight: 500;">ชื่อ-นามสกุล / Full Name <span style="color: #EF4444;">*</span></label>
+                        <input type="text" id="lead-name" required placeholder="เช่น สมหญิง สวยเสมอ" style="width: 100%; padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid rgba(212,175,55,0.4); background: #FAFAFA; color: var(--clr-charcoal); outline: none; transition: 0.3s; font-family: inherit;">
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--clr-charcoal); font-weight: 500;">เบอร์โทรศัพท์ / Phone Number <span style="color: #EF4444;">*</span></label>
+                        <input type="tel" id="lead-phone" required placeholder="08X-XXX-XXXX" style="width: 100%; padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid rgba(212,175,55,0.4); background: #FAFAFA; color: var(--clr-charcoal); outline: none; transition: 0.3s; font-family: inherit;">
+                    </div>
+
+                    <div style="margin-bottom: 1.5rem;">
+                        <label style="display: block; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--clr-charcoal); font-weight: 500;">โปรแกรมที่สนใจ / Program</label>
+                        <select id="lead-program" style="width: 100%; padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid rgba(212,175,55,0.4); background: #FAFAFA; color: var(--clr-charcoal); outline: none; transition: 0.3s; font-family: inherit;">
+                            <option value="consult">ปรึกษาแพทย์เฉพาะทาง (ให้ประเมินหน้างาน)</option>
+                            <option value="acne">Acne Clear Laser (รักษาสิว) - เริ่มต้น 3,500.-</option>
+                            <option value="aging">Ulthera SPT & Premium Filler (ยกกระชับ) - เริ่ม 29,900.-</option>
+                            <option value="pigment">Meso Melasma & Pico Bright (สลายฝ้า) - เริ่มต้น 5,900.-</option>
+                            <option value="stemcell">Premium Stem Cell Booster & Exosome (ผิวฉ่ำวาว) - 15,000.- / ครั้ง</option>
+                            <option value="other">อื่นๆ (โปรดระบุในหมายเหตุ)</option>
+                        </select>
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem;">
+                        <div style="flex: 1;">
+                            <label style="display: block; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--clr-charcoal); font-weight: 500;">วันที่สะดวก / Preferred Date</label>
+                            <input type="date" id="lead-date" required style="width: 100%; padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid rgba(212,175,55,0.4); background: #FAFAFA; color: var(--clr-charcoal); outline: none; transition: 0.3s; font-family: inherit;">
+                        </div>
+                        <div style="flex: 1;">
+                            <label style="display: block; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--clr-charcoal); font-weight: 500;">เวลา / Preferred Time</label>
+                            <input type="time" id="lead-time" style="width: 100%; padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid rgba(212,175,55,0.4); background: #FAFAFA; color: var(--clr-charcoal); outline: none; transition: 0.3s; font-family: inherit;">
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 2rem;">
+                        <label style="display: block; font-size: 0.9rem; margin-bottom: 0.5rem; color: var(--clr-charcoal); font-weight: 500;">หมายเหตุ (ถ้ามี) / Note</label>
+                        <textarea rows="3" placeholder="ระบุความต้องการเพิ่มเติม เช่น แพ้ยาอะไรบ้าง หรือต้องการระบุแพทย์ผู้ทำการรักษา" style="width: 100%; padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid rgba(212,175,55,0.4); background: #FAFAFA; color: var(--clr-charcoal); outline: none; transition: 0.3s; font-family: inherit; resize: vertical;"></textarea>
+                    </div>
+
+                    <button type="submit" id="submit-btn" class="btn btn-primary" style="width: 100%; padding: 1rem; font-size: 1.1rem;">
+                        ยืนยันการนัดหมาย (Confirm Appointment)
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple Footer -->
+    <footer style="background: var(--clr-bg); padding: 2rem 0; border-top: 1px solid rgba(212,175,55,0.2); text-align: center;">
+        <p style="color: var(--clr-text-light); font-size: 0.9rem;">&copy; 2026 About Skin Clinic. All rights reserved.</p>
+    </footer>
+
+    <script src="database.js"></script>
+    <script>
+        document.getElementById('appointment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submit-btn');
+            btn.innerHTML = '<span style="display: inline-block; animation: pulse 1s infinite;">กำลังส่งข้อมูล...</span>';
+            btn.style.opacity = '0.7';
+            btn.style.pointerEvents = 'none';
+            
+            // Simulate network request & save to DB
+            setTimeout(async () => {
+                const programSelect = document.getElementById('lead-program');
+                
+                await DB.saveLead({
+                    name: document.getElementById('lead-name').value,
+                    phone: document.getElementById('lead-phone').value,
+                    program: programSelect.options[programSelect.selectedIndex].text,
+                    date: document.getElementById('lead-date').value
+                });
+
+                // Optional: Show benefit of the selected program (Mock mapping)
+                const benefitMap = {
+                    'acne': 'ลดการอักเสบและระคายเคืองของสิว รูขุมขนสะอาดปราศจากไขมันอุดตัน ป้องกันการเกิดหลุมสิวใหม่',
+                    'aging': 'ร่องแก้มดูตื้นและใบหน้าถูกยกกระชับ (Lifting) โครงสร้างผิวชั้นลึกถูกกระตุ้นให้สร้างคอลลาเจนใหม่',
+                    'pigment': 'เม็ดสีฝ้าลึกและกระแดดถูกสลาย จุดด่างดำจางลงอย่างมีประสิทธิภาพ สภาพสีผิวสม่ำเสมอ',
+                    'stemcell': 'ผิวหน้าอิ่มฟู ฉ่ำน้ำดูสุขภาพดีแบบ Glass Skin รูขุมขนกระชับเล็กลง เมคอัพติดทนขึ้นทันที'
+                };
+                const selectedVal = programSelect.value;
+                if (benefitMap[selectedVal]) {
+                    document.getElementById('success-benefit-text').innerText = benefitMap[selectedVal];
+                    document.getElementById('success-benefit-box').classList.remove('hidden');
+                }
+
+                document.getElementById('booking-form-area').classList.add('hidden');
+                document.getElementById('booking-success').classList.remove('hidden');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
